@@ -11,8 +11,8 @@ import com.BinarySeint.vsRabbit.service.RabbitAdminService;
 
 import jakarta.validation.Valid;
 
-@RestController 
-@RequestMapping ("/api/rabbitmq/queues")
+@RestController
+@RequestMapping("/api/rabbitmq")
 public class RabbitAdminController {
 
     private final RabbitAdminService adminService;
@@ -21,6 +21,7 @@ public class RabbitAdminController {
         this.adminService = adminService;
     }
 
+    // --- ENDPOINTS DE COLAS ---
     @PostMapping("/queues")
     public ResponseEntity<String> createQueue(@Valid @RequestBody QueueRequestDTO request) {
         adminService.createQueue(request.getQueueName());
